@@ -65,7 +65,7 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: "mul"
+   name: "rates"
  -
    destCh: 0
    srcRaw: "I19"
@@ -82,7 +82,7 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: "mul"
+   name: "rates"
  -
    destCh: 0
    srcRaw: "I3"
@@ -133,7 +133,7 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: "mul"
+   name: "rates"
  -
    destCh: 1
    srcRaw: "I19"
@@ -150,7 +150,7 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: "mul"
+   name: "rates"
  -
    destCh: 1
    srcRaw: "I1"
@@ -160,8 +160,8 @@ mixData:
    delayPrec: 0
    speedPrec: 0
    flightModes: 000000000
-   weight: 40
-   offset: 0
+   weight: 55
+   offset: -80
    swtch: "L5"
    delayUp: 0
    delayDown: 0
@@ -205,26 +205,6 @@ mixData:
    speedUp: 0
    speedDown: 0
    name: "lim2"
- -
-   destCh: 2
-   srcRaw: "I2"
-   carryTrim: 0
-   mixWarn: 0
-   mltpx: REPL
-   delayPrec: 0
-   speedPrec: 0
-   flightModes: 000000000
-   weight: 100
-   offset: 0
-   swtch: "L5"
-   curve: 
-      type: 3
-      value: 2
-   delayUp: 0
-   delayDown: 0
-   speedUp: 0
-   speedDown: 0
-   name: "lim3"
  -
    destCh: 2
    srcRaw: "I7"
@@ -292,7 +272,7 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: "mul"
+   name: "rates"
  -
    destCh: 3
    srcRaw: "I19"
@@ -309,10 +289,10 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: "mul"
+   name: "rates"
  -
    destCh: 4
-   srcRaw: "I5"
+   srcRaw: "ls(25)"
    carryTrim: 0
    mixWarn: 0
    mltpx: ADD
@@ -326,7 +306,7 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: ""
+   name: "posh"
  -
    destCh: 5
    srcRaw: "I6"
@@ -343,7 +323,7 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: ""
+   name: "arm"
  -
    destCh: 6
    srcRaw: "I10"
@@ -360,7 +340,7 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: ""
+   name: "mode"
  -
    destCh: 6
    srcRaw: "I10"
@@ -394,10 +374,10 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: ""
+   name: "pit"
  -
    destCh: 8
-   srcRaw: "I4"
+   srcRaw: "ls(26)"
    carryTrim: 0
    mixWarn: 0
    mltpx: ADD
@@ -411,7 +391,7 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: ""
+   name: "rth"
  -
    destCh: 9
    srcRaw: "I11"
@@ -462,7 +442,24 @@ mixData:
    delayDown: 0
    speedUp: 0
    speedDown: 0
-   name: ""
+   name: "launch"
+ -
+   destCh: 12
+   srcRaw: "ls(23)"
+   carryTrim: 0
+   mixWarn: 0
+   mltpx: ADD
+   delayPrec: 0
+   speedPrec: 0
+   flightModes: 000000000
+   weight: 100
+   offset: 0
+   swtch: "NONE"
+   delayUp: 0
+   delayDown: 0
+   speedUp: 0
+   speedDown: 0
+   name: "crashf"
 limitData: 
    0:
       min: 0
@@ -837,7 +834,7 @@ logicalSw:
       duration: 0
    1:
       func: FUNC_VNEG
-      def: "tele(18),10"
+      def: "tele(18),20"
       andsw: "!SA2"
       lsPersist: 0
       lsState: 0
@@ -947,6 +944,46 @@ logicalSw:
       lsState: 0
       delay: 0
       duration: 0
+   19:
+      func: FUNC_VPOS
+      def: "SE,0"
+      andsw: "NONE"
+      lsPersist: 0
+      lsState: 0
+      delay: 0
+      duration: 0
+   20:
+      func: FUNC_VPOS
+      def: "SC,0"
+      andsw: "NONE"
+      lsPersist: 0
+      lsState: 0
+      delay: 0
+      duration: 0
+   22:
+      func: FUNC_AND
+      def: "L20,L21"
+      andsw: "NONE"
+      lsPersist: 0
+      lsState: 0
+      delay: 0
+      duration: 0
+   24:
+      func: FUNC_AND
+      def: "L20,!L23"
+      andsw: "NONE"
+      lsPersist: 0
+      lsState: 0
+      delay: 0
+      duration: 0
+   25:
+      func: FUNC_AND
+      def: "L21,!L23"
+      andsw: "NONE"
+      lsPersist: 0
+      lsState: 0
+      delay: 0
+      duration: 0
    63:
       func: FUNC_VPOS
       def: "SC,0"
@@ -980,6 +1017,35 @@ customFn:
       swtch: "SB2"
       func: VARIO
       def: "1"
+flightModeData: 
+   0:
+      trim: 
+         3:
+            value: 2
+            mode: 0
+      name: ""
+      swtch: "NONE"
+      fadeIn: 0
+      fadeOut: 0
+      gvars: 
+         0:
+            val: 0
+         1:
+            val: 0
+         2:
+            val: 0
+         3:
+            val: 0
+         4:
+            val: 0
+         5:
+            val: 0
+         6:
+            val: 0
+         7:
+            val: 0
+         8:
+            val: 0
 thrTraceSrc: Thr
 switchWarning: 
    SA:
@@ -1590,7 +1656,7 @@ modelRegistrationID: "*\x15*\x15!\x03%\x07"
 functionSwitchConfig: 2730
 functionSwitchGroup: 27285
 functionSwitchStartConfig: 1105
-functionSwitchLogicalState: 18
+functionSwitchLogicalState: 20
 usbJoystickExtMode: 0
 usbJoystickIfMode: JOYSTICK
 usbJoystickCircularCut: 0

@@ -1,6 +1,6 @@
 semver: 2.11.6
 header: 
-   name: "Barts Dsgn"
+   name: "Barts UAV"
 timers: 
    0:
       start: 0
@@ -241,7 +241,7 @@ mixData:
    name: "rates"
  -
    destCh: 4
-   srcRaw: "ls(25)"
+   srcRaw: "I5"
    carryTrim: 0
    mixWarn: 0
    mltpx: ADD
@@ -309,7 +309,7 @@ mixData:
    name: "lim3"
  -
    destCh: 7
-   srcRaw: "I9"
+   srcRaw: "ls(17)"
    carryTrim: 0
    mixWarn: 0
    mltpx: ADD
@@ -326,7 +326,7 @@ mixData:
    name: "pit"
  -
    destCh: 8
-   srcRaw: "ls(26)"
+   srcRaw: "I4"
    carryTrim: 0
    mixWarn: 0
    mltpx: ADD
@@ -394,7 +394,7 @@ mixData:
    name: "launch"
  -
    destCh: 12
-   srcRaw: "ls(23)"
+   srcRaw: "I9"
    carryTrim: 0
    mixWarn: 0
    mltpx: ADD
@@ -747,7 +747,7 @@ points:
 logicalSw: 
    0:
       func: FUNC_VPOS
-      def: "tele(3),90"
+      def: "tele(3),180"
       andsw: "!SB0"
       lsPersist: 0
       lsState: 0
@@ -854,7 +854,7 @@ logicalSw:
       def: "L10,L11"
       andsw: "NONE"
       lsPersist: 0
-      lsState: 0
+      lsState: 1
       delay: 0
       duration: 0
    17:
@@ -1525,6 +1525,25 @@ telemetrySensors:
          custom: 
             ratio: 0
             offset: 0
+   25:
+      id1: 
+         id: 33022
+      id2: 
+         instance: 0
+      label: "Volt"
+      subId: 0
+      type: TYPE_CUSTOM
+      unit: 1
+      prec: 2
+      autoOffset: 0
+      filter: 0
+      logs: 1
+      persistent: 0
+      onlyPositive: 0
+      cfg: 
+         custom: 
+            ratio: 0
+            offset: 0
 screens: 
    0:
       type: VALUES
@@ -1539,7 +1558,7 @@ screens:
             1:
                sources: 
                   0:
-                     val: tele(24)
+                     val: tele(3)
                   1:
                      val: tele(1)
             2:
